@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meelad Fest 2K26 - Hidayathul Islam Madrasa Khabaradi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for Malayalam -->
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Anek Malayalam', 'Manrope', sans-serif;
+            background-color: #f8fafc;
+        }
+        .qaswa-gradient {
+            background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+        }
+        .dulfuqar-gradient {
+            background: linear-gradient(135deg, #be123c 0%, #e11d48 100%);
+        }
+        .tab-active {
+            border-bottom: 3px solid #059669;
+            color: #059669;
+            font-weight: 700;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col pb-12">
+
+    <!-- Header / Branding Banner -->
+    <header class="bg-emerald-950 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-3 text-center md:text-left">
+                <div class="w-12 h-12 rounded-full bg-amber-400 text-emerald-950 flex items-center justify-center font-black text-2xl shadow-inner border-2 border-amber-200">
+                    <i class="fa-solid fa-kaaba"></i>
+                </div>
+                <div>
+                    <h2 class="text-xs font-semibold tracking-wide text-amber-300 uppercase">ഹിദായത്തുൽ ഇസ്ലാം മദ്രസ ഖബറടി</h2>
+                    <h1 class="text-2xl font-extrabold tracking-tight text-white">MEELAD FEST 2K26</h1>
+                </div>
+            </div>
+
+            <!-- Live Score Ticker -->
+            <div id="header-score-ticker" class="flex items-center gap-4 bg-emerald-900/80 px-4 py-2 rounded-xl border border-emerald-700/50 w-full md:w-auto justify-around">
+                <!-- Dynamic Content via JS -->
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="bg-emerald-900 border-t border-emerald-800/80 px-2 overflow-x-auto">
+            <div class="max-w-7xl mx-auto flex justify-center md:justify-start gap-1 md:gap-6 text-sm font-medium">
+                <button onclick="switchTab('public')" id="tab-btn-public" class="px-4 py-3 text-emerald-200 hover:text-white flex items-center gap-2 whitespace-nowrap transition-all tab-active">
+                    <i class="fa-solid fa-trophy"></i> പൊതു ഫലങ്ങൾ (Public)
+                </button>
+                <button onclick="switchTab('judge')" id="tab-btn-judge" class="px-4 py-3 text-emerald-200 hover:text-white flex items-center gap-2 whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-user-check"></i> ജഡ്ജ് പാനൽ (Judge Portal)
+                </button>
+                <button onclick="switchTab('admin')" id="tab-btn-admin" class="px-4 py-3 text-emerald-200 hover:text-white flex items-center gap-2 whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-sliders"></i> അഡ്മിൻ കൺട്രോൾ (Admin)
+                </button>
+                <button onclick="switchTab('studio')" id="tab-btn-studio" class="px-4 py-3 text-emerald-200 hover:text-white flex items-center gap-2 whitespace-nowrap transition-all">
+                    <i class="fa-solid fa-file-certificate"></i> പോസ്റ്റർ & സർട്ടിഫിക്കറ്റ്
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 py-6 flex-grow w-full">
+
+        <!-- TAB 1: PUBLIC DASHBOARD & RESULTS -->
+        <section id="view-public" class="space-y-6">
+            <!-- Scoreboard Banner Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Team Qaswa Card -->
+                <div class="qaswa-gradient rounded-2xl p-5 text-white shadow-xl relative overflow-hidden flex justify-between items-center border border-teal-500/30">
+                    <div class="space-y-1">
+                        <div class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-bold uppercase tracking-wider">ടീം A</div>
+                        <h3 class="text-3xl font-black">ഖസ്വാ (Qaswa)</h3>
+                        <p class="text-teal-100 text-sm"><span id="qaswa-wins-count">0</span> ഇനങ്ങളിൽ മുൻപന്തിയിൽ</p>
+                    </div>
+                    <div class="text-right">
+                        <div id="qaswa-total-score" class="text-5xl font-extrabold tracking-tight">0</div>
+                        <div class="text-xs text-teal-200 font-semibold uppercase tracking-wider">ആകെ പോയിന്റ്</div>
+                    </div>
+                </div>
+
+                <!-- Team Dulfuqar Card -->
+                <div class="dulfuqar-gradient rounded-2xl p-5 text-white shadow-xl relative overflow-hidden flex justify-between items-center border border-rose-500/30">
+                    <div class="space-y-1">
+                        <div class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-bold uppercase tracking-wider">ടീം B</div>
+                        <h3 class="text-3xl font-black">ദുൽഫുഖാർ (Dulfuqar)</h3>
+                        <p class="text-rose-100 text-sm"><span id="dulfuqar-wins-count">0</span> ഇനങ്ങളിൽ മുൻപന്തിയിൽ</p>
+                    </div>
+                    <div class="text-right">
+                        <div id="dulfuqar-total-score" class="text-5xl font-extrabold tracking-tight">0</div>
+                        <div class="text-xs text-rose-200 font-semibold uppercase tracking-wider">ആകെ പോയിന്റ്</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Standings & Lead Margin Banner -->
+            <div id="margin-banner" class="bg-amber-500 text-amber-950 font-bold p-4 rounded-xl text-center shadow-md flex items-center justify-center gap-2">
+                <i class="fa-solid fa-flag-checkered text-xl"></i>
+                <span id="margin-text">മത്സരങ്ങൾ ആരംഭിക്കുന്നതിനായി കാത്തിരിക്കുന്നു...</span>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-wrap gap-3 items-center justify-between">
+                <div class="flex items-center gap-2 w-full md:w-auto flex-1 max-w-md">
+                    <i class="fa-solid fa-search text-slate-400"></i>
+                    <input type="text" id="public-search" oninput="renderPublicResults()" placeholder="ചെസ്റ്റ് നമ്പർ, വിദ്യാർത്ഥി അല്ലെങ്കിൽ ഇനം തിരയുക..." class="w-full bg-slate-100 border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+                <div class="flex gap-2 w-full md:w-auto">
+                    <select id="public-category-filter" onchange="renderPublicResults()" class="bg-slate-100 border border-slate-300 rounded-lg px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <option value="ALL">എല്ലാ വിഭാഗങ്ങളും (All Categories)</option>
+                        <option value="kids">കിഡ്സ് (Kids)</option>
+                        <option value="sub_junior">സബ് ജൂനിയർ (Sub-Junior)</option>
+                        <option value="junior">ജൂനിയർ (Junior)</option>
+                        <option value="senior">സീനിയർ (Senior)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Published Item Results List -->
+            <div class="space-y-4">
+                <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-bullhorn text-emerald-600"></i> പ്രഖ്യാപിച്ച ഫലങ്ങൾ (Published Results)
+                </h3>
+                <div id="published-results-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Dynamic Items Cards -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: JUDGE PORTAL -->
+        <section id="view-judge" class="hidden space-y-6">
+            <!-- Judge Login Gate -->
+            <div id="judge-login-card" class="max-w-md mx-auto bg-white p-6 rounded-2xl shadow-md border border-slate-200 text-center space-y-4">
+                <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-2xl">
+                    <i class="fa-solid fa-gavel"></i>
+                </div>
+                <h3 class="text-xl font-bold">വിധികർത്താക്കളുടെ പ്രവേശനം</h3>
+                <p class="text-slate-500 text-sm">മാർക്കുകൾ നൽകുന്നതിനായി പിൻ നമ്പർ നൽകുക (Default PIN: 1234)</p>
+                <div class="space-y-3">
+                    <input type="password" id="judge-pin-input" placeholder="PIN നമ്പർ നൽകുക" class="w-full text-center tracking-widest text-lg font-bold border border-slate-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    <button onclick="judgeLogin()" class="w-full bg-emerald-700 text-white font-bold py-3 rounded-xl hover:bg-emerald-800 transition">ലോഗിൻ ചെയ്യുക</button>
+                </div>
+            </div>
+
+            <!-- Judge Working Interface -->
+            <div id="judge-dashboard" class="hidden space-y-6">
+                <div class="bg-emerald-900 text-white p-4 rounded-xl flex justify-between items-center">
+                    <div>
+                        <h3 class="font-bold text-lg">വിധികർത്താവിന്റെ സ്കോറിംഗ് പാനൽ</h3>
+                        <p class="text-xs text-emerald-200">ന്യായമായ മൂല്യനിർണ്ണയത്തിനായി വിദ്യാർത്ഥികളുടെ പേരുകൾ രഹസ്യമായി സൂക്ഷിച്ചിരിക്കുന്നു.</p>
+                    </div>
+                    <button onclick="judgeLogout()" class="text-xs bg-emerald-800 hover:bg-emerald-700 px-3 py-1.5 rounded-lg border border-emerald-600">ലോഗ് ഔട്ട്</button>
+                </div>
+
+                <!-- Select Assigned Item -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-3">
+                    <label class="block text-sm font-bold text-slate-700">മൂല്യനിർണ്ണയം ചെയ്യേണ്ട ഇനം തിരഞ്ഞെടുക്കുക:</label>
+                    <select id="judge-item-select" onchange="loadJudgeItemForm()" class="w-full border border-slate-300 rounded-xl p-3 font-semibold focus:ring-2 focus:ring-emerald-500">
+                        <option value="">-- ഇനം തിരഞ്ഞെടുക്കുക --</option>
+                    </select>
+                </div>
+
+                <!-- Score Entry Table -->
+                <div id="judge-marking-area" class="hidden bg-white p-5 rounded-xl border border-slate-200 space-y-4">
+                    <div class="flex justify-between items-center border-b pb-3">
+                        <h4 id="judge-selected-item-title" class="font-bold text-emerald-800 text-lg"></h4>
+                        <span class="text-xs bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full font-semibold">പരമാവധി മാർക്ക്: 100</span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-xs font-bold text-slate-600 uppercase">
+                                    <th class="p-3">ചെസ്റ്റ് നമ്പർ</th>
+                                    <th class="p-3">നൽകുന്ന മാർക്ക് (0-100)</th>
+                                    <th class="p-3">ഗ്രേഡ് (താനേ കണക്കാക്കും)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="judge-marking-tbody">
+                                <!-- Student chest numbers populate dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <button onclick="saveJudgeScores()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl shadow-md transition">
+                        <i class="fa-solid fa-paper-plane mr-2"></i> മാർക്കുകൾ അഡ്മിന് സമർപ്പിക്കുക
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: ADMIN CONTROL PANEL -->
+        <section id="view-admin" class="hidden space-y-6">
+            <!-- Admin Login Gate -->
+            <div id="admin-login-card" class="max-w-md mx-auto bg-white p-6 rounded-2xl shadow-md border border-slate-200 text-center space-y-4">
+                <div class="w-16 h-16 bg-slate-100 text-slate-700 rounded-full flex items-center justify-center mx-auto text-2xl">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h3 class="text-xl font-bold">അഡ്മിൻ പാനൽ ലോഗിൻ</h3>
+                <p class="text-slate-500 text-sm">പാസ്‌വേഡ് നൽകുക (Default Password: admin123)</p>
+                <div class="space-y-3">
+                    <input type="password" id="admin-pass-input" placeholder="പാസ്‌വേഡ് നൽകുക" class="w-full text-center border border-slate-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    <button onclick="adminLogin()" class="w-full bg-slate-900 text-white font-bold py-3 rounded-xl hover:bg-black transition">ലോഗിൻ</button>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div id="admin-dashboard" class="hidden space-y-6">
+                <div class="bg-slate-900 text-white p-4 rounded-xl flex justify-between items-center">
+                    <div>
+                        <h3 class="font-bold text-lg"><i class="fa-solid fa-user-gear mr-2"></i> അഡ്മിനിസ്ട്രേറ്റർ കൺട്രോൾ</h3>
+                        <p class="text-xs text-slate-400">രജിസ്ട്രേഷൻ, ജഡ്ജ് അസൈൻമെന്റ്, റിസൾട്ട് പബ്ലിഷിംഗ്</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="confirmResetAllData()" class="text-xs bg-rose-600 hover:bg-rose-700 text-white font-bold px-3 py-1.5 rounded-lg transition border border-rose-500 flex items-center gap-1">
+                            <i class="fa-solid fa-rotate-left"></i> ഡാറ്റാ റീസെറ്റ്
+                        </button>
+                        <button onclick="adminLogout()" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-slate-600">ലോഗ് ഔട്ട്</button>
+                    </div>
+                </div>
+
+                <!-- Admin Action Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Student Registration Card -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-4 shadow-sm">
+                        <h4 class="font-bold text-slate-800 border-b pb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-user-plus text-emerald-600"></i> പുതിയ മത്സരാർത്ഥിയെ ചേർക്കുക
+                        </h4>
+                        <form id="student-reg-form" onsubmit="registerStudent(event)" class="space-y-3">
+                            <div>
+                                <label class="text-xs font-bold text-slate-600">ചെസ്റ്റ് നമ്പർ (Chest No)</label>
+                                <input type="number" id="reg-chest-no" required placeholder="ഉദാ: 101" class="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-600">വിദ്യാർത്ഥിയുടെ പേര്</label>
+                                <input type="text" id="reg-name" required placeholder="പേര് നൽകുക" class="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="text-xs font-bold text-slate-600">ടീം (Group)</label>
+                                    <select id="reg-team" class="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-emerald-500">
+                                        <option value="Qaswa">ഖസ്വാ (Qaswa)</option>
+                                        <option value="Dulfuqar">ദുൽഫുഖാർ (Dulfuqar)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold text-slate-600">വിഭാഗം (Category)</label>
+                                    <select id="reg-category" onchange="updateItemDropdownForReg()" class="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-emerald-500">
+                                        <option value="kids">കിഡ്സ് (Kids)</option>
+                                        <option value="sub_junior">സബ് ജൂനിയർ</option>
+                                        <option value="junior">ജൂനിയർ</option>
+                                        <option value="senior">സീനിയർ</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-600">മത്സര ഇനം (Item)</label>
+                                <select id="reg-item" class="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-emerald-500">
+                                    <!-- Dynamic items -->
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-lg text-sm transition">
+                                രജിസ്റ്റർ ചെയ്യുക
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Manage Custom Programs & Results Publishing -->
+                    <div class="space-y-6">
+                        <!-- Add Custom Item Form -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3 shadow-sm">
+                            <h4 class="font-bold text-slate-800 border-b pb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-folder-plus text-teal-600"></i> പുതിയ മത്സര ഇനം ചേർക്കുക
+                            </h4>
+                            <form onsubmit="addCustomItem(event)" class="space-y-2">
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="text-xs font-bold text-slate-600">വിഭാഗം</label>
+                                        <select id="new-item-category" class="w-full border rounded p-1.5 text-xs">
+                                            <option value="kids">കിഡ്സ്</option>
+                                            <option value="sub_junior">സബ് ജൂനിയർ</option>
+                                            <option value="junior">ജൂനിയർ</option>
+                                            <option value="senior">സീനിയർ</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs font-bold text-slate-600">ടൈപ്പ്</label>
+                                        <select id="new-item-type" class="w-full border rounded p-1.5 text-xs">
+                                            <option value="Single">Single</option>
+                                            <option value="Group">Group</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold text-slate-600">ഇനത്തിന്റെ പേര് (മലയാളത്തിൽ)</label>
+                                    <input type="text" id="new-item-name" required placeholder="ഉദാ: വചനപ്രഭ" class="w-full border rounded p-1.5 text-xs">
+                                </div>
+                                <button type="submit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-1.5 rounded text-xs">ഇനം ചേർക്കുക</button>
+                            </form>
+                        </div>
+
+                        <!-- Publish Results Card -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-4 shadow-sm">
+                            <h4 class="font-bold text-slate-800 border-b pb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-bullhorn text-amber-600"></i> റിസൾട്ട് പബ്ലിഷിംഗ്
+                            </h4>
+                            <div class="space-y-3">
+                                <label class="text-xs font-bold text-slate-600">പബ്ലിഷ് ചെയ്യേണ്ട ഇനം തിരഞ്ഞെടുക്കുക</label>
+                                <select id="admin-publish-item-select" onchange="loadAdminItemPublishView()" class="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-emerald-500">
+                                    <option value="">-- ഇനം തിരഞ്ഞെടുക്കുക --</option>
+                                </select>
+
+                                <div id="admin-publish-details" class="hidden space-y-3 pt-2">
+                                    <div id="admin-scores-summary" class="bg-slate-50 p-3 rounded-lg border text-xs space-y-1">
+                                        <!-- Score preview -->
+                                    </div>
+                                    <button id="publish-btn" onclick="togglePublishStatus()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-lg text-sm transition">
+                                        ഫലം പബ്ലിഷ് ചെയ്യുക (Publish Result)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- All Registered Students Table -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
+                    <h4 class="font-bold text-slate-800">രജിസ്റ്റർ ചെയ്ത വിദ്യാർത്ഥികളുടെ വിവരങ്ങൾ (<span id="total-registered-count">0</span>)</h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-600 text-xs uppercase font-bold">
+                                    <th class="p-2.5">ചെസ്റ്റ് നം.</th>
+                                    <th class="p-2.5">പേര്</th>
+                                    <th class="p-2.5">ടീം</th>
+                                    <th class="p-2.5">കാറ്റഗറി</th>
+                                    <th class="p-2.5">ഇനം</th>
+                                    <th class="p-2.5 text-center">ചെയ്യുക</th>
+                                </tr>
+                            </thead>
+                            <tbody id="registered-students-tbody">
+                                <!-- Dynamic Rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: POSTER & CERTIFICATE STUDIO -->
+        <section id="view-studio" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b pb-4">
+                    <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-palette text-amber-500"></i> ഡിജിറ്റൽ സർട്ടിഫിക്കറ്റ് & വാട്സാപ്പ് പോസ്റ്റർ ജനറേറ്റർ
+                    </h3>
+                    <p class="text-slate-500 text-sm">പ്രഖ്യാപിച്ച ഫലങ്ങളിൽ നിന്നും സർട്ടിഫിക്കറ്റുകളും പോസ്റ്ററുകളും ഒറ്റ ക്ലിക്കിൽ ഡൗൺലോഡ് ചെയ്യാം.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">ഇനം തിരഞ്ഞെടുക്കുക</label>
+                        <select id="studio-item-select" onchange="renderStudioPreview()" class="w-full border border-slate-300 rounded-xl p-3 font-semibold focus:ring-2 focus:ring-emerald-500">
+                            <option value="">-- ഫലം വന്ന ഇനങ്ങൾ --</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">വിജയിയെ തിരഞ്ഞെടുക്കുക (സർട്ടിഫിക്കറ്റിനായി)</label>
+                        <select id="studio-winner-select" onchange="renderStudioPreview()" class="w-full border border-slate-300 rounded-xl p-3 font-semibold focus:ring-2 focus:ring-emerald-500">
+                            <option value="">-- വിജയിയെ തിരഞ്ഞെടുക്കുക --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Preview Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4">
+                    <!-- WhatsApp Poster Preview -->
+                    <div class="space-y-3">
+                        <h4 class="font-bold text-slate-700 text-center">വാട്സാപ്പ് റിസൾട്ട് പോസ്റ്റർ</h4>
+                        <div class="bg-slate-100 p-3 rounded-2xl border flex items-center justify-center min-h-[350px]">
+                            <canvas id="poster-canvas" width="600" height="600" class="max-w-full h-auto rounded-xl shadow-md border"></canvas>
+                        </div>
+                        <button onclick="downloadPoster()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-download"></i> പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്യുക (PNG)
+                        </button>
+                    </div>
+
+                    <!-- Certificate Preview -->
+                    <div class="space-y-3">
+                        <h4 class="font-bold text-slate-700 text-center">ഔദ്യോഗിക സർട്ടിഫിക്കറ്റ്</h4>
+                        <div class="bg-slate-100 p-3 rounded-2xl border flex items-center justify-center min-h-[350px]">
+                            <canvas id="certificate-canvas" width="800" height="560" class="max-w-full h-auto rounded-xl shadow-md border"></canvas>
+                        </div>
+                        <button onclick="downloadCertificate()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-file-pdf"></i> സർട്ടിഫിക്കറ്റ് പ്രിന്റ് / ഡൗൺലോഡ് ചെയ്യുക
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-950 text-emerald-300 py-4 text-center text-xs mt-auto border-t border-emerald-900">
+        <p>ഹിദായത്തുൽ ഇസ്ലാം മദ്രസ ഖബറടി - മീലാദ് ഫെസ്റ്റ് 2K26</p>
+        <p class="text-emerald-500 mt-1">Meelad Fest Management System • Qaswa vs Dulfuqar</p>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // System Categories
+        const CATEGORIES = {
+            'kids': 'കിഡ്സ് (Kids)',
+            'sub_junior': 'സബ് ജൂനിയർ (Sub-Junior)',
+            'junior': 'ജൂനിയർ (Junior)',
+            'senior': 'സീനിയർ (Senior)'
+        };
+
+        // All Official Standard Items Structure Pre-loaded
+        const OFFICIAL_MASTER_ITEMS = [
+            // Kids Category
+            { id: 'k1', category: 'kids', name: 'മാപ്പിളപ്പാട്ട്', type: 'Single' },
+            { id: 'k2', category: 'kids', name: 'കഥ പറയൽ', type: 'Single' },
+            { id: 'k3', category: 'kids', name: 'സമൂഹ ഗാനം', type: 'Group' },
+            { id: 'k4', category: 'kids', name: 'കളറിംഗ്', type: 'Single' },
+
+            // Sub-Junior Category
+            { id: 'sj1', category: 'sub_junior', name: 'ഖുർആൻ പാരായണം', type: 'Single' },
+            { id: 'sj2', category: 'sub_junior', name: 'ബാങ്ക് വിളി', type: 'Single' },
+            { id: 'sj3', category: 'sub_junior', name: 'മദ്ഹ് ഗാനം', type: 'Single' },
+            { id: 'sj4', category: 'sub_junior', name: 'അറബി ഗാനം', type: 'Single' },
+            { id: 'sj5', category: 'sub_junior', name: 'പ്രസംഗം (മലയാളം)', type: 'Single' },
+            { id: 'sj6', category: 'sub_junior', name: 'ക്വിസ്', type: 'Single' },
+            { id: 'sj7', category: 'sub_junior', name: 'കയ്യെഴുത്ത്', type: 'Single' },
+            { id: 'sj8', category: 'sub_junior', name: 'പദനിർമ്മാണം (അറബിക്)', type: 'Single' },
+            { id: 'sj9', category: 'sub_junior', name: 'സമൂഹ ഗാനം', type: 'Group' },
+            { id: 'sj10', category: 'sub_junior', name: 'സംഭാഷണം', type: 'Group' },
+
+            // Junior Category
+            { id: 'j1', category: 'junior', name: 'ഖുർആൻ പാരായണം', type: 'Single' },
+            { id: 'j2', category: 'junior', name: 'ബാങ്ക് വിളി', type: 'Single' },
+            { id: 'j3', category: 'junior', name: 'മദ്ഹ് ഗാനം', type: 'Single' },
+            { id: 'j4', category: 'junior', name: 'അറബിഗാനം', type: 'Single' },
+            { id: 'j5', category: 'junior', name: 'പ്രസംഗം (മലയാളം)', type: 'Single' },
+            { id: 'j6', category: 'junior', name: 'ക്വിസ്', type: 'Single' },
+            { id: 'j7', category: 'junior', name: 'കയ്യെഴുത്ത്', type: 'Single' },
+            { id: 'j8', category: 'junior', name: 'പദ നിർമ്മാണം (അറബിക്)', type: 'Single' },
+            { id: 'j9', category: 'junior', name: 'സമൂഹ ഗാനം', type: 'Group' },
+            { id: 'j10', category: 'junior', name: 'സംഭാഷണം', type: 'Group' },
+
+            // Senior Category
+            { id: 'sn1', category: 'senior', name: 'ഖുർആൻ പാരായണം', type: 'Single' },
+            { id: 'sn2', category: 'senior', name: 'മദ്ഹ് ഗാനം', type: 'Single' },
+            { id: 'sn3', category: 'senior', name: 'അറബിഗാനം', type: 'Single' },
+            { id: 'sn4', category: 'senior', name: 'പ്രസംഗം (മലയാളം)', type: 'Single' },
+            { id: 'sn5', category: 'senior', name: 'മധുര മലയാളം', type: 'Single' },
+            { id: 'sn6', category: 'senior', name: 'ക്വിസ്', type: 'Single' },
+            { id: 'sn7', category: 'senior', name: 'ഉപന്യാസം', type: 'Single' },
+            { id: 'sn8', category: 'senior', name: 'പദപ്പയറ്റ് (അറബിക്)', type: 'Single' },
+            { id: 'sn9', category: 'senior', name: 'സമൂഹഗാനം', type: 'Group' },
+            { id: 'sn10', category: 'senior', name: 'സംഭാഷണം', type: 'Group' }
+        ];
+
+        // State Initialization - Completely Clean Fresh State
+        let appItems = JSON.parse(localStorage.getItem('fest_items_clean')) || OFFICIAL_MASTER_ITEMS;
+        let appStudents = JSON.parse(localStorage.getItem('fest_students_clean')) || [];
+        let appScores = JSON.parse(localStorage.getItem('fest_scores_clean')) || {};
+
+        let isJudgeLoggedIn = false;
+        let isAdminLoggedIn = false;
+
+        // On Page Load
+        window.onload = function() {
+            saveState();
+            updateScoresAndStandings();
+            renderPublicResults();
+            updateItemDropdownForReg();
+            populateJudgeItemDropdown();
+            populateAdminPublishDropdown();
+            populateStudioDropdowns();
+        };
+
+        function saveState() {
+            localStorage.setItem('fest_items_clean', JSON.stringify(appItems));
+            localStorage.setItem('fest_students_clean', JSON.stringify(appStudents));
+            localStorage.setItem('fest_scores_clean', JSON.stringify(appScores));
+        }
+
+        // Tab Switcher
+        function switchTab(tab) {
+            ['public', 'judge', 'admin', 'studio'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+                document.getElementById(`tab-btn-${t}`).classList.remove('tab-active');
+            });
+            document.getElementById(`view-${tab}`).classList.remove('hidden');
+            document.getElementById(`tab-btn-${tab}`).classList.add('tab-active');
+
+            if (tab === 'studio') {
+                renderStudioPreview();
+            }
+        }
+
+        // Points Engine & Leaderboard Logic
+        function updateScoresAndStandings() {
+            let qaswaScore = 0;
+            let dulfuqarScore = 0;
+            let qaswaWins = 0;
+            let dulfuqarWins = 0;
+
+            // Iterate over all published items
+            Object.keys(appScores).forEach(itemId => {
+                const itemData = appScores[itemId];
+                if (!itemData.published) return;
+
+                const itemObj = appItems.find(i => i.id === itemId);
+                const isGroup = itemObj ? itemObj.type === 'Group' : false;
+
+                // Points Matrix
+                const rankPointsMap = isGroup ? { 1: 20, 2: 14, 3: 10 } : { 1: 10, 2: 7, 3: 5 };
+                const gradePointsMap = isGroup ? { 'A': 10, 'B': 6, 'C': 2 } : { 'A': 5, 'B': 3, 'C': 1 };
+
+                let itemTopTeam = null;
+
+                Object.keys(itemData.marks).forEach(chestNo => {
+                    const student = appStudents.find(s => s.chestNo == chestNo);
+                    if (!student) return;
+
+                    const markObj = itemData.marks[chestNo];
+                    const rankPts = rankPointsMap[markObj.rank] || 0;
+                    const gradePts = gradePointsMap[markObj.grade] || 0;
+                    const totalPts = rankPts + gradePts;
+
+                    if (student.team === 'Qaswa') {
+                        qaswaScore += totalPts;
+                    } else if (student.team === 'Dulfuqar') {
+                        dulfuqarScore += totalPts;
+                    }
+
+                    if (markObj.rank === 1) {
+                        itemTopTeam = student.team;
+                    }
+                });
+
+                if (itemTopTeam === 'Qaswa') qaswaWins++;
+                if (itemTopTeam === 'Dulfuqar') dulfuqarWins++;
+            });
+
+            // Update UI elements
+            document.getElementById('qaswa-total-score').innerText = qaswaScore;
+            document.getElementById('dulfuqar-total-score').innerText = dulfuqarScore;
+            document.getElementById('qaswa-wins-count').innerText = qaswaWins;
+            document.getElementById('dulfuqar-wins-count').innerText = dulfuqarWins;
+
+            // Header summary bar
+            const headerScoreDiv = document.getElementById('header-score-ticker');
+            headerScoreDiv.innerHTML = `
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-teal-400"></span> ഖസ്വാ: <strong class="text-amber-300 text-lg">${qaswaScore}</strong></div>
+                <div class="text-emerald-500 font-bold">VS</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-rose-500"></span> ദുൽഫുഖാർ: <strong class="text-amber-300 text-lg">${dulfuqarScore}</strong></div>
+            `;
+
+            // Margin Banner
+            const marginBanner = document.getElementById('margin-text');
+            if (qaswaScore === 0 && dulfuqarScore === 0) {
+                marginBanner.innerHTML = `മത്സരങ്ങൾ ആരംഭിക്കുന്നതിനായി കാത്തിരിക്കുന്നു... (സ്കോർ: 0 - 0)`;
+            } else if (qaswaScore > dulfuqarScore) {
+                const diff = qaswaScore - dulfuqarScore;
+                marginBanner.innerHTML = `<span class="text-teal-950 font-black">ഖസ്വാ (Qaswa)</span> ${diff} പോയിന്റുകൾക്ക് മുന്നിൽ നയിക്കുന്നു! 🎉`;
+            } else if (dulfuqarScore > qaswaScore) {
+                const diff = dulfuqarScore - qaswaScore;
+                marginBanner.innerHTML = `<span class="text-rose-950 font-black">ദുൽഫുഖാർ (Dulfuqar)</span> ${diff} പോയിന്റുകൾക്ക് മുന്നിൽ നയിക്കുന്നു! 🎉`;
+            } else {
+                marginBanner.innerText = `ഇരു ടീമുകളും ഒപ്പത്തിനൊപ്പം സമനിലയിൽ! (Score: ${qaswaScore})`;
+            }
+        }
+
+        // Render Public Results
+        function renderPublicResults() {
+            const container = document.getElementById('published-results-container');
+            const catFilter = document.getElementById('public-category-filter').value;
+            const searchText = document.getElementById('public-search').value.toLowerCase().trim();
+
+            container.innerHTML = '';
+
+            const publishedItemIds = Object.keys(appScores).filter(id => appScores[id].published);
+
+            if (publishedItemIds.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-2xl border text-slate-400">
+                        <i class="fa-solid fa-hourglass-start text-4xl mb-2 text-slate-300"></i>
+                        <p class="font-bold">ഫലങ്ങൾ ഇതുവരെ പ്രഖ്യാപിച്ചിട്ടില്ല.</p>
+                        <p class="text-xs">അഡ്മിൻ ഫലം പബ്ലിഷ് ചെയ്യുമ്പോൾ ഇവിടെ കാണാം.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            publishedItemIds.forEach(itemId => {
+                const itemObj = appItems.find(i => i.id === itemId);
+                if (!itemObj) return;
+
+                if (catFilter !== 'ALL' && itemObj.category !== catFilter) return;
+
+                const scoreData = appScores[itemId];
+                
+                // Collect ranked students
+                let winners = [];
+                Object.keys(scoreData.marks).forEach(cNo => {
+                    const st = appStudents.find(s => s.chestNo == cNo);
+                    if (st) {
+                        winners.push({
+                            ...st,
+                            ...scoreData.marks[cNo]
+                        });
+                    }
+                });
+
+                winners.sort((a, b) => a.rank - b.rank);
+
+                if (searchText) {
+                    const matchesItem = itemObj.name.toLowerCase().includes(searchText);
+                    const matchesStudent = winners.some(w => w.name.toLowerCase().includes(searchText) || w.chestNo.toString().includes(searchText));
+                    if (!matchesItem && !matchesStudent) return;
+                }
+
+                const card = document.createElement('div');
+                card.className = "bg-white border border-slate-200 rounded-2xl p-4 shadow-sm hover:shadow-md transition space-y-3";
+                
+                let winnersHtml = winners.map(w => {
+                    const teamColor = w.team === 'Qaswa' ? 'bg-teal-100 text-teal-800 border-teal-300' : 'bg-rose-100 text-rose-800 border-rose-300';
+                    const rankBadge = w.rank === 1 ? '🥇 ഒന്നാം സ്ഥാനം' : w.rank === 2 ? '🥈 രണ്ടാം സ്ഥാനം' : '🥉 മൂന്നാം സ്ഥാനം';
+                    return `
+                        <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                            <div>
+                                <div class="text-xs font-bold text-amber-700">${rankBadge}</div>
+                                <div class="font-extrabold text-slate-800">${w.name} <span class="text-xs font-normal text-slate-500">(Chest #${w.chestNo})</span></div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs px-2 py-0.5 rounded-full border font-bold ${teamColor}">${w.team}</span>
+                                <div class="text-xs text-slate-500 font-bold mt-1">ഗ്രേഡ്: ${w.grade}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-start border-b pb-2">
+                        <div>
+                            <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">${CATEGORIES[itemObj.category]}</span>
+                            <h4 class="font-black text-slate-800 text-lg mt-1">${itemObj.name}</h4>
+                        </div>
+                        <span class="text-xs font-semibold px-2 py-1 bg-slate-100 rounded text-slate-600">${itemObj.type}</span>
+                    </div>
+                    <div class="space-y-2">
+                        ${winnersHtml || '<p class="text-xs text-slate-400">വിജയികളുടെ വിവരങ്ങൾ ലഭ്യമല്ല.</p>'}
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // JUDGE PORTAL LOGIC
+        function judgeLogin() {
+            const pin = document.getElementById('judge-pin-input').value;
+            if (pin === '1234') {
+                isJudgeLoggedIn = true;
+                document.getElementById('judge-login-card').classList.add('hidden');
+                document.getElementById('judge-dashboard').classList.remove('hidden');
+            } else {
+                alert('തെറ്റായ പിൻ നമ്പർ! (Default PIN: 1234)');
+            }
+        }
+
+        function judgeLogout() {
+            isJudgeLoggedIn = false;
+            document.getElementById('judge-login-card').classList.remove('hidden');
+            document.getElementById('judge-dashboard').classList.add('hidden');
+        }
+
+        function populateJudgeItemDropdown() {
+            const select = document.getElementById('judge-item-select');
+            select.innerHTML = '<option value="">-- ഇനം തിരഞ്ഞെടുക്കുക --</option>';
+
+            appItems.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.id;
+                opt.innerText = `[${CATEGORIES[item.category]}] ${item.name} (${item.type})`;
+                select.appendChild(opt);
+            });
+        }
+
+        function loadJudgeItemForm() {
+            const itemId = document.getElementById('judge-item-select').value;
+            const area = document.getElementById('judge-marking-area');
+
+            if (!itemId) {
+                area.classList.add('hidden');
+                return;
+            }
+
+            const itemObj = appItems.find(i => i.id === itemId);
+            document.getElementById('judge-selected-item-title').innerText = `${itemObj.name} - ${CATEGORIES[itemObj.category]}`;
+
+            const registered = appStudents.filter(s => s.itemId === itemId);
+            const tbody = document.getElementById('judge-marking-tbody');
+            tbody.innerHTML = '';
+
+            if (registered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-slate-400 font-bold">ഈ ഇനത്തിൽ മത്സരാർത്ഥികളാരും ഇതുവരെ രജിസ്റ്റർ ചെയ്തിട്ടില്ല. അഡ്മിൻ പാനലിൽ നിന്ന് രജിസ്റ്റർ ചെയ്യുക.</td></tr>`;
+                area.classList.remove('hidden');
+                return;
+            }
+
+            const existingScores = appScores[itemId]?.marks || {};
+
+            registered.forEach(st => {
+                const prevMark = existingScores[st.chestNo]?.score || '';
+                const prevGrade = existingScores[st.chestNo]?.grade || '-';
+
+                const tr = document.createElement('tr');
+                tr.className = "border-b hover:bg-slate-50";
+                tr.innerHTML = `
+                    <td class="p-3 font-bold text-slate-800 text-base">Chest #${st.chestNo}</td>
+                    <td class="p-3">
+                        <input type="number" min="0" max="100" data-chest="${st.chestNo}" value="${prevMark}" oninput="autoCalculateGrade(this)" placeholder="0-100" class="border border-slate-300 rounded-lg p-2 w-28 font-bold text-center focus:ring-2 focus:ring-emerald-500">
+                    </td>
+                    <td class="p-3">
+                        <span id="grade-badge-${st.chestNo}" class="px-3 py-1 bg-slate-200 text-slate-700 font-black rounded-lg text-sm">${prevGrade}</span>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            area.classList.remove('hidden');
+        }
+
+        function autoCalculateGrade(input) {
+            const val = parseInt(input.value) || 0;
+            const chestNo = input.getAttribute('data-chest');
+            const gradeBadge = document.getElementById(`grade-badge-${chestNo}`);
+
+            let grade = 'C';
+            if (val >= 80) grade = 'A';
+            else if (val >= 60) grade = 'B';
+            else if (val >= 40) grade = 'C';
+            else grade = 'D';
+
+            gradeBadge.innerText = grade;
+            if (grade === 'A') gradeBadge.className = "px-3 py-1 bg-emerald-100 text-emerald-800 font-black rounded-lg text-sm";
+            else if (grade === 'B') gradeBadge.className = "px-3 py-1 bg-blue-100 text-blue-800 font-black rounded-lg text-sm";
+            else gradeBadge.className = "px-3 py-1 bg-slate-200 text-slate-700 font-black rounded-lg text-sm";
+        }
+
+        function saveJudgeScores() {
+            const itemId = document.getElementById('judge-item-select').value;
+            if (!itemId) return;
+
+            const inputs = document.querySelectorAll('#judge-marking-tbody input');
+            let studentScores = [];
+
+            inputs.forEach(inp => {
+                const chestNo = parseInt(inp.getAttribute('data-chest'));
+                const score = parseInt(inp.value) || 0;
+                let grade = 'C';
+                if (score >= 80) grade = 'A';
+                else if (score >= 60) grade = 'B';
+                else if (score >= 40) grade = 'C';
+                else grade = 'D';
+
+                studentScores.push({ chestNo, score, grade });
+            });
+
+            studentScores.sort((a, b) => b.score - a.score);
+
+            let markMap = {};
+            studentScores.forEach((item, index) => {
+                let rank = index + 1;
+                if (index > 2) rank = 0;
+                markMap[item.chestNo] = {
+                    score: item.score,
+                    grade: item.grade,
+                    rank: rank
+                };
+            });
+
+            if (!appScores[itemId]) {
+                appScores[itemId] = { published: false, marks: markMap };
+            } else {
+                appScores[itemId].marks = markMap;
+            }
+
+            saveState();
+            alert('മാർക്കുകൾ വിജയകരമായി സമർപ്പിച്ചു!');
+            loadJudgeItemForm();
+            populateAdminPublishDropdown();
+        }
+
+        // ADMIN CONTROL LOGIC
+        function adminLogin() {
+            const pass = document.getElementById('admin-pass-input').value;
+            if (pass === 'admin123') {
+                isAdminLoggedIn = true;
+                document.getElementById('admin-login-card').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                renderAdminStudentTable();
+            } else {
+                alert('തെറ്റായ പാസ്‌വേഡ്! (Default Password: admin123)');
+            }
+        }
+
+        function adminLogout() {
+            isAdminLoggedIn = false;
+            document.getElementById('admin-login-card').classList.remove('hidden');
+            document.getElementById('admin-dashboard').classList.add('hidden');
+        }
+
+        function updateItemDropdownForReg() {
+            const cat = document.getElementById('reg-category').value;
+            const select = document.getElementById('reg-item');
+            select.innerHTML = '';
+
+            const filtered = appItems.filter(i => i.category === cat);
+            filtered.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.id;
+                opt.innerText = `${item.name} (${item.type})`;
+                select.appendChild(opt);
+            });
+        }
+
+        function registerStudent(e) {
+            e.preventDefault();
+            const chestNo = parseInt(document.getElementById('reg-chest-no').value);
+            const name = document.getElementById('reg-name').value.trim();
+            const team = document.getElementById('reg-team').value;
+            const category = document.getElementById('reg-category').value;
+            const itemId = document.getElementById('reg-item').value;
+
+            const existing = appStudents.find(s => s.chestNo === chestNo);
+            if (existing) {
+                alert('ഈ ചെസ്റ്റ് നമ്പർ നിലവിൽ രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്!');
+                return;
+            }
+
+            appStudents.push({ chestNo, name, team, category, itemId });
+            saveState();
+            alert('മത്സരാർത്ഥിയെ വിജയകരമായി രജിസ്റ്റർ ചെയ്തു!');
+
+            document.getElementById('student-reg-form').reset();
+            updateItemDropdownForReg();
+            renderAdminStudentTable();
+        }
+
+        function addCustomItem(e) {
+            e.preventDefault();
+            const cat = document.getElementById('new-item-category').value;
+            const type = document.getElementById('new-item-type').value;
+            const name = document.getElementById('new-item-name').value.trim();
+
+            const newId = 'custom_' + Date.now();
+            appItems.push({ id: newId, category: cat, name: name, type: type });
+            saveState();
+
+            alert('പുതിയ മത്സര ഇനം ചേർത്തു!');
+            document.getElementById('new-item-name').value = '';
+            updateItemDropdownForReg();
+            populateJudgeItemDropdown();
+            populateAdminPublishDropdown();
+        }
+
+        function renderAdminStudentTable() {
+            const tbody = document.getElementById('registered-students-tbody');
+            document.getElementById('total-registered-count').innerText = appStudents.length;
+            tbody.innerHTML = '';
+
+            if (appStudents.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400 font-bold">കുട്ടികളാരും രജിസ്റ്റർ ചെയ്തിട്ടില്ല.</td></tr>`;
+                return;
+            }
+
+            appStudents.forEach((s, index) => {
+                const itemObj = appItems.find(i => i.id === s.itemId);
+                const tr = document.createElement('tr');
+                tr.className = "border-b hover:bg-slate-50";
+                tr.innerHTML = `
+                    <td class="p-2.5 font-bold">#${s.chestNo}</td>
+                    <td class="p-2.5 font-semibold text-slate-800">${s.name}</td>
+                    <td class="p-2.5"><span class="px-2 py-0.5 text-xs font-bold rounded ${s.team==='Qaswa'?'bg-teal-100 text-teal-800':'bg-rose-100 text-rose-800'}">${s.team}</span></td>
+                    <td class="p-2.5 text-xs">${CATEGORIES[s.category]}</td>
+                    <td class="p-2.5 text-xs font-bold">${itemObj ? itemObj.name : '-'}</td>
+                    <td class="p-2.5 text-center">
+                        <button onclick="deleteStudent(${index})" class="text-rose-600 hover:text-rose-800 text-xs font-bold">
+                            <i class="fa-solid fa-trash"></i> മായ്ക്കുക
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function deleteStudent(index) {
+            if (confirm('ഈ മത്സരാർത്ഥിയെ ഒഴിവാക്കണമെന്ന് ഉറപ്പാണോ?')) {
+                appStudents.splice(index, 1);
+                saveState();
+                renderAdminStudentTable();
+            }
+        }
+
+        function populateAdminPublishDropdown() {
+            const select = document.getElementById('admin-publish-item-select');
+            select.innerHTML = '<option value="">-- ഇനം തിരഞ്ഞെടുക്കുക --</option>';
+
+            appItems.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.id;
+                const isPub = appScores[item.id]?.published ? ' [PUBLISHED]' : '';
+                opt.innerText = `[${CATEGORIES[item.category]}] ${item.name}${isPub}`;
+                select.appendChild(opt);
+            });
+        }
+
+        function loadAdminItemPublishView() {
+            const itemId = document.getElementById('admin-publish-item-select').value;
+            const container = document.getElementById('admin-publish-details');
+            const summary = document.getElementById('admin-scores-summary');
+            const publishBtn = document.getElementById('publish-btn');
+
+            if (!itemId) {
+                container.classList.add('hidden');
+                return;
+            }
+
+            const itemData = appScores[itemId];
+            if (!itemData || !itemData.marks) {
+                summary.innerHTML = `<p class="text-rose-600 font-bold">വിധികർത്താവ് മാർക്കുകൾ നൽകിയിട്ടില്ല.</p>`;
+                publishBtn.disabled = true;
+                publishBtn.className = "w-full bg-slate-300 text-slate-500 font-bold py-2.5 rounded-lg text-sm cursor-not-allowed";
+                container.classList.remove('hidden');
+                return;
+            }
+
+            let html = '<p class="font-bold text-slate-700 mb-1">സ്കോർ സംഗ്രഹം:</p>';
+            Object.keys(itemData.marks).forEach(cNo => {
+                const st = appStudents.find(s => s.chestNo == cNo);
+                const m = itemData.marks[cNo];
+                html += `<div>#${cNo} ${st?st.name:''} - <strong>${m.score} മാർക്ക്</strong> (ഗ്രേഡ്: ${m.grade}, റാങ്ക്: ${m.rank || 'Nil'})</div>`;
+            });
+
+            summary.innerHTML = html;
+
+            if (itemData.published) {
+                publishBtn.innerText = "ഫലം പിൻവലിക്കുക ( Unpublish )";
+                publishBtn.className = "w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-lg text-sm transition";
+            } else {
+                publishBtn.innerText = "ഫലം പബ്ലിഷ് ചെയ്യുക ( Publish Result )";
+                publishBtn.className = "w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-lg text-sm transition";
+            }
+
+            publishBtn.disabled = false;
+            container.classList.remove('hidden');
+        }
+
+        function togglePublishStatus() {
+            const itemId = document.getElementById('admin-publish-item-select').value;
+            if (!itemId || !appScores[itemId]) return;
+
+            appScores[itemId].published = !appScores[itemId].published;
+            saveState();
+
+            updateScoresAndStandings();
+            renderPublicResults();
+            populateAdminPublishDropdown();
+            populateStudioDropdowns();
+            loadAdminItemPublishView();
+
+            alert(appScores[itemId].published ? 'ഫലം വിജയകരമായി പബ്ലിഷ് ചെയ്തു!' : 'ഫലം പിൻവലിച്ചു!');
+        }
+
+        // RESET ALL SYSTEM DATA FUNCTION
+        function confirmResetAllData() {
+            if (confirm("ശ്രദ്ധിക്കുക: സിസ്റ്റത്തിലെ എല്ലാ വിദ്യാർത്ഥി രജിസ്ട്രേഷനുകളും, മാർക്കുകളും, പോയിന്റ് നിലകളും പൂർണ്ണമായി മായും! തുടരണമോ?")) {
+                appStudents = [];
+                appScores = {};
+                appItems = OFFICIAL_MASTER_ITEMS;
+                
+                saveState();
+                updateScoresAndStandings();
+                renderPublicResults();
+                renderAdminStudentTable();
+                populateAdminPublishDropdown();
+                populateJudgeItemDropdown();
+                populateStudioDropdowns();
+
+                alert("സിസ്റ്റത്തിലെ എല്ലാ പോയിന്റുകളും ഡാറ്റയും വിജയകരമായി റീസെറ്റ് ചെയ്തു (0 Points).");
+            }
+        }
+
+        // POSTER & CERTIFICATE STUDIO
+        function populateStudioDropdowns() {
+            const itemSelect = document.getElementById('studio-item-select');
+            itemSelect.innerHTML = '<option value="">-- ഫലം വന്ന ഇനങ്ങൾ --</option>';
+
+            Object.keys(appScores).forEach(itemId => {
+                if (appScores[itemId].published) {
+                    const itemObj = appItems.find(i => i.id === itemId);
+                    if (itemObj) {
+                        const opt = document.createElement('option');
+                        opt.value = itemObj.id;
+                        opt.innerText = `[${CATEGORIES[itemObj.category]}] ${itemObj.name}`;
+                        itemSelect.appendChild(opt);
+                    }
+                }
+            });
+        }
+
+        function renderStudioPreview() {
+            const itemId = document.getElementById('studio-item-select').value;
+            const winnerSelect = document.getElementById('studio-winner-select');
+
+            if (!itemId) {
+                winnerSelect.innerHTML = '<option value="">-- വിജയിയെ തിരഞ്ഞെടുക്കുക --</option>';
+                drawEmptyPoster();
+                drawEmptyCertificate();
+                return;
+            }
+
+            const itemObj = appItems.find(i => i.id === itemId);
+            const scoreData = appScores[itemId];
+
+            winnerSelect.innerHTML = '';
+            let winnersList = [];
+
+            Object.keys(scoreData.marks).forEach(cNo => {
+                const markObj = scoreData.marks[cNo];
+                if (markObj.rank > 0) {
+                    const st = appStudents.find(s => s.chestNo == cNo);
+                    if (st) winnersList.push({ ...st, ...markObj });
+                }
+            });
+
+            winnersList.sort((a, b) => a.rank - b.rank);
+
+            winnersList.forEach(w => {
+                const opt = document.createElement('option');
+                opt.value = w.chestNo;
+                opt.innerText = `Rank ${w.rank}: ${w.name} (Team ${w.team})`;
+                winnerSelect.appendChild(opt);
+            });
+
+            const selectedChestNo = winnerSelect.value || (winnersList[0] ? winnersList[0].chestNo : null);
+
+            drawPosterCanvas(itemObj, winnersList);
+            if (selectedChestNo) {
+                const selectedWinner = winnersList.find(w => w.chestNo == selectedChestNo);
+                drawCertificateCanvas(itemObj, selectedWinner);
+            }
+        }
+
+        function drawEmptyPoster() {
+            const canvas = document.getElementById('poster-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#94a3b8";
+            ctx.font = "20px 'Anek Malayalam', sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("പോസ്റ്റർ പ്രിവ്യൂ കാണാൻ ഒരു ഇനം തിരഞ്ഞെടുക്കുക", canvas.width/2, canvas.height/2);
+        }
+
+        function drawEmptyCertificate() {
+            const canvas = document.getElementById('certificate-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = "#f8fafc";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#94a3b8";
+            ctx.font = "20px 'Anek Malayalam', sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("സർട്ടിഫിക്കറ്റ് പ്രിവ്യൂ കാണാൻ വിജയിയെ തിരഞ്ഞെടുക്കുക", canvas.width/2, canvas.height/2);
+        }
+
+        // WhatsApp Poster Renderer
+        function drawPosterCanvas(itemObj, winners) {
+            const canvas = document.getElementById('poster-canvas');
+            const ctx = canvas.getContext('2d');
+
+            const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            grad.addColorStop(0, "#064e3b");
+            grad.addColorStop(1, "#022c22");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = "#f59e0b";
+            ctx.lineWidth = 8;
+            ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+
+            ctx.fillStyle = "#fbbf24";
+            ctx.font = "bold 20px 'Anek Malayalam', sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("ഹിദായത്തുൽ ഇസ്ലാം മദ്രസ ഖബറടി", canvas.width / 2, 70);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "black 36px 'Manrope', sans-serif";
+            ctx.fillText("MEELAD FEST 2K26", canvas.width / 2, 115);
+
+            ctx.fillStyle = "#047857";
+            ctx.fillRect(80, 140, canvas.width - 160, 50);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 22px 'Anek Malayalam', sans-serif";
+            ctx.fillText(`${CATEGORIES[itemObj.category]} - ${itemObj.name}`, canvas.width / 2, 173);
+
+            let startY = 240;
+            winners.forEach((w) => {
+                const rankTitle = w.rank === 1 ? "FIRST PLACE 🥇" : w.rank === 2 ? "SECOND PLACE 🥈" : "THIRD PLACE 🥉";
+                const rankColor = w.rank === 1 ? "#fbbf24" : w.rank === 2 ? "#e2e8f0" : "#fb923c";
+
+                ctx.fillStyle = "rgba(255, 255, 255, 0.1)";
+                ctx.fillRect(60, startY, canvas.width - 120, 90);
+
+                ctx.fillStyle = rankColor;
+                ctx.font = "bold 16px 'Manrope', sans-serif";
+                ctx.textAlign = "left";
+                ctx.fillText(rankTitle, 80, startY + 30);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 24px 'Anek Malayalam', sans-serif";
+                ctx.fillText(`${w.name} (Chest #${w.chestNo})`, 80, startY + 65);
+
+                ctx.fillStyle = w.team === 'Qaswa' ? '#0d9488' : '#e11d48';
+                ctx.fillRect(canvas.width - 190, startY + 25, 110, 35);
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 16px 'Manrope', sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText(w.team, canvas.width - 135, startY + 48);
+
+                startY += 105;
+            });
+
+            ctx.fillStyle = "#94a3b8";
+            ctx.font = "14px 'Anek Malayalam', sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("www.meeladfest2k26.com • Qaswa vs Dulfuqar", canvas.width / 2, canvas.height - 40);
+        }
+
+        // Official Certificate Canvas Renderer
+        function drawCertificateCanvas(itemObj, winner) {
+            const canvas = document.getElementById('certificate-canvas');
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = "#fffdfa";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = "#b45309";
+            ctx.lineWidth = 6;
+            ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+
+            ctx.strokeStyle = "#047857";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(30, 30, canvas.width - 60, canvas.height - 60);
+
+            ctx.fillStyle = "#065f46";
+            ctx.font = "bold 20px 'Anek Malayalam', sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("ഹിദായത്തുൽ ഇസ്ലാം മദ്രസ ഖബറടി", canvas.width / 2, 80);
+
+            ctx.fillStyle = "#b45309";
+            ctx.font = "bold 32px 'Anek Malayalam', sans-serif";
+            ctx.fillText("ആദരവ് പത്രം / CERTIFICATE OF MERIT", canvas.width / 2, 130);
+
+            ctx.fillStyle = "#64748b";
+            ctx.font = "16px 'Anek Malayalam', sans-serif";
+            ctx.fillText("മീലാദ് ഫെസ്റ്റ് 2K26 സർഗ്ഗോത്സവത്തിൽ മികച്ച വിജയം കൈവരിച്ചതിന് നൽകുന്നത്", canvas.width / 2, 170);
+
+            ctx.fillStyle = "#0f172a";
+            ctx.font = "bold 34px 'Anek Malayalam', sans-serif";
+            ctx.fillText(winner.name, canvas.width / 2, 230);
+
+            const rankStr = winner.rank === 1 ? "ഒന്നാം സ്ഥാനം (First Rank)" : winner.rank === 2 ? "രണ്ടാം സ്ഥാനം (Second Rank)" : "മൂന്നാം സ്ഥാനം (Third Rank)";
+            ctx.fillStyle = "#334155";
+            ctx.font = "18px 'Anek Malayalam', sans-serif";
+            ctx.fillText(`കാറ്റഗറി: ${CATEGORIES[itemObj.category]} | ഇനം: ${itemObj.name}`, canvas.width / 2, 280);
+
+            ctx.fillStyle = "#047857";
+            ctx.font = "bold 22px 'Anek Malayalam', sans-serif";
+            ctx.fillText(`നേട്ടം: ${rankStr} (Grade '${winner.grade}')`, canvas.width / 2, 330);
+
+            ctx.fillStyle = "#475569";
+            ctx.font = "16px 'Anek Malayalam', sans-serif";
+            ctx.fillText(`ടീം: ${winner.team} | ചെസ്റ്റ് നമ്പർ: #${winner.chestNo}`, canvas.width / 2, 370);
+
+            ctx.strokeStyle = "#94a3b8";
+            ctx.beginPath();
+            ctx.moveTo(120, 470);
+            ctx.lineTo(280, 470);
+            ctx.moveTo(canvas.width - 280, 470);
+            ctx.lineTo(canvas.width - 120, 470);
+            ctx.stroke();
+
+            ctx.fillStyle = "#334155";
+            ctx.font = "14px 'Anek Malayalam', sans-serif";
+            ctx.fillText("കൺവീനർ", 200, 495);
+            ctx.fillText("സദർ മുഅല്ലിം", canvas.width - 200, 495);
+        }
+
+        function downloadPoster() {
+            const canvas = document.getElementById('poster-canvas');
+            const link = document.createElement('a');
+            link.download = 'MeeladFest_Result_Poster.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function downloadCertificate() {
+            const canvas = document.getElementById('certificate-canvas');
+            const win = window.open('', '_blank');
+            win.document.write(`
+                <html>
+                    <head><title>Certificate Download</title></head>
+                    <body style="margin:0; display:flex; justify-content:center; align-items:center; min-height:100vh; background:#333;">
+                        <img src="${canvas.toDataURL('image/png')}" style="max-width:100%; height:auto;" />
+                        <script>window.onload = function() { window.print(); }<\/script>
+                    </body>
+                </html>
+            `);
+        }
+    </script>
+</body>
+</html>
+
